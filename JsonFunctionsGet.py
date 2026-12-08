@@ -42,10 +42,11 @@ def busqueda_por_nombre(nombre_buscado=None):
     with open("personajes_hp.json", "r", encoding="utf-8") as f:
         personajes = json.load(f)
 
-    for personaje in personajes:
-        if personaje.get("name") == nombre_buscado:
-            return personaje
-    return None
+    encontrados = [
+        p for p in personajes 
+        if nombre_buscado.lower() in p.get("name", "").lower()
+    ]
+    return encontrados
 
 
 def buscar_varitas(madera=None, nucleo=None, min_largo=None):
@@ -110,3 +111,4 @@ def buscar_por_generacion(anio_inicio: int, anio_fin: int):
         if isinstance(p.get("yearOfBirth"), int) and anio_inicio <= p["yearOfBirth"] <= anio_fin
     ]
     return sorted(filtrados, key=lambda x: x["yearOfBirth"])
+
